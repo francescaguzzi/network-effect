@@ -1,0 +1,6 @@
+{
+  "name": "network-effect",
+  "private": true,
+  "type": "module",
+  "description": "Interactive simulation for 'Attention, Algorithms and Echo Chambers' (Computational Ethics project)"
+}

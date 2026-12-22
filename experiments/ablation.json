@@ -1,0 +1,404 @@
+{
+  "generatedBy": "experiments/run.js ablation",
+  "protocol": {
+    "seedRule": "unified",
+    "ticks": 450,
+    "floodAt": 150,
+    "injection": false
+  },
+  "scenarios": {
+    "Ethical x=0 no injection": {
+      "mode": "ethical",
+      "x": 0,
+      "flood": false,
+      "inject": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.4553488049665215,
+          "Q_reported": 0.4553488049665215,
+          "bridges": 19,
+          "exposure": 0.0625,
+          "exposure_reported": 0.0625,
+          "edges": 398,
+          "extreme": 1,
+          "assortativity": 0.9906007090052829,
+          "variance": 0.6860206694602706,
+          "synthetic": 0
+        },
+        {
+          "seed": 7,
+          "Q": 0.4774311955394382,
+          "Q_reported": 0.4774311955394382,
+          "bridges": 9,
+          "exposure": 0.0375,
+          "exposure_reported": 0.0375,
+          "edges": 394,
+          "extreme": 1,
+          "assortativity": 0.9920554917127011,
+          "variance": 0.664335348364456,
+          "synthetic": 0
+        },
+        {
+          "seed": 42,
+          "Q": 0.4979985595299501,
+          "Q_reported": 0.4979985595299501,
+          "bridges": 0,
+          "exposure": 0.013157894736842105,
+          "exposure_reported": 0.013157894736842105,
+          "edges": 377,
+          "extreme": 1,
+          "assortativity": 0.9944253936486054,
+          "variance": 0.7051654789963937,
+          "synthetic": 0
+        },
+        {
+          "seed": 123,
+          "Q": 0.4722952742303451,
+          "Q_reported": 0.4722952742303451,
+          "bridges": 11,
+          "exposure": 0.02564102564102564,
+          "exposure_reported": 0.02564102564102564,
+          "edges": 396,
+          "extreme": 1,
+          "assortativity": 0.9927378042646373,
+          "variance": 0.66015203502221,
+          "synthetic": 0
+        },
+        {
+          "seed": 2024,
+          "Q": 0.48090052150776963,
+          "Q_reported": 0.48090052150776963,
+          "bridges": 7,
+          "exposure": 0.04,
+          "exposure_reported": 0.04,
+          "edges": 430,
+          "extreme": 1,
+          "assortativity": 0.9828397463538897,
+          "variance": 0.5830775751028546,
+          "synthetic": 0
+        }
+      ],
+      "summary": {
+        "Q": {
+          "mean": 0.47679487115480484,
+          "min": 0.4553488049665215,
+          "max": 0.4979985595299501,
+          "std": 0.015386989647819233,
+          "n": 5
+        },
+        "bridges": {
+          "mean": 9.2,
+          "min": 0,
+          "max": 19,
+          "std": 6.870225614927068,
+          "n": 5
+        },
+        "exposure": {
+          "mean": 0.03575978407557355,
+          "min": 0.013157894736842105,
+          "max": 0.0625,
+          "std": 0.01836628435592876,
+          "n": 5
+        },
+        "edges": {
+          "mean": 399,
+          "min": 377,
+          "max": 430,
+          "std": 19.235384061671343,
+          "n": 5
+        },
+        "extreme": {
+          "mean": 1,
+          "min": 1,
+          "max": 1,
+          "std": 0,
+          "n": 5
+        },
+        "assortativity": {
+          "mean": 0.9905318289970234,
+          "min": 0.9828397463538897,
+          "max": 0.9944253936486054,
+          "std": 0.004514437963159308,
+          "n": 5
+        },
+        "variance": {
+          "mean": 0.659750221389237,
+          "min": 0.5830775751028546,
+          "max": 0.7051654789963937,
+          "std": 0.04650957320140797,
+          "n": 5
+        },
+        "synthetic": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "std": 0,
+          "n": 5
+        }
+      }
+    },
+    "Ethical x=0.25 no injection": {
+      "mode": "ethical",
+      "x": 0.25,
+      "flood": false,
+      "inject": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.19218020718023027,
+          "Q_reported": 0.19218020718023027,
+          "bridges": 110,
+          "exposure": 0.6582278481012658,
+          "exposure_reported": 0.6582278481012658,
+          "edges": 383,
+          "extreme": 0.6375,
+          "assortativity": 0.5242068219938267,
+          "variance": 0.4516903120717492,
+          "synthetic": 0
+        },
+        {
+          "seed": 7,
+          "Q": 0.1662199183301882,
+          "Q_reported": 0.1662199183301882,
+          "bridges": 124,
+          "exposure": 0.6753246753246753,
+          "exposure_reported": 0.6753246753246753,
+          "edges": 389,
+          "extreme": 0.5375,
+          "assortativity": 0.6904308092244147,
+          "variance": 0.37920346942610356,
+          "synthetic": 0
+        },
+        {
+          "seed": 42,
+          "Q": 0.018191324004351028,
+          "Q_reported": 0.018191324004351028,
+          "bridges": 127,
+          "exposure": 0.6410256410256411,
+          "exposure_reported": 0.6410256410256411,
+          "edges": 318,
+          "extreme": 0.975,
+          "assortativity": 0.9069574632126995,
+          "variance": 0.5120044952352318,
+          "synthetic": 0
+        },
+        {
+          "seed": 123,
+          "Q": 0.11462759146635482,
+          "Q_reported": 0.11462759146635482,
+          "bridges": 132,
+          "exposure": 0.8125,
+          "exposure_reported": 0.8125,
+          "edges": 358,
+          "extreme": 0.5625,
+          "assortativity": 0.5925746975311338,
+          "variance": 0.3466391840535154,
+          "synthetic": 0
+        },
+        {
+          "seed": 2024,
+          "Q": -0.02725881648145162,
+          "Q_reported": -0.02725881648145162,
+          "bridges": 163,
+          "exposure": 0.7341772151898734,
+          "exposure_reported": 0.7341772151898734,
+          "edges": 336,
+          "extreme": 0.45,
+          "assortativity": 0.4667260394446779,
+          "variance": 0.3103531783855593,
+          "synthetic": 0
+        }
+      ],
+      "summary": {
+        "Q": {
+          "mean": 0.09279204489993453,
+          "min": -0.02725881648145162,
+          "max": 0.19218020718023027,
+          "std": 0.09450387210103034,
+          "n": 5
+        },
+        "bridges": {
+          "mean": 131.2,
+          "min": 110,
+          "max": 163,
+          "std": 19.562719647329203,
+          "n": 5
+        },
+        "exposure": {
+          "mean": 0.7042510759282912,
+          "min": 0.6410256410256411,
+          "max": 0.8125,
+          "std": 0.06993878241704418,
+          "n": 5
+        },
+        "edges": {
+          "mean": 356.8,
+          "min": 318,
+          "max": 389,
+          "std": 30.260535355475785,
+          "n": 5
+        },
+        "extreme": {
+          "mean": 0.6325000000000001,
+          "min": 0.45,
+          "max": 0.975,
+          "std": 0.20283151875386624,
+          "n": 5
+        },
+        "assortativity": {
+          "mean": 0.6361791662813505,
+          "min": 0.4667260394446779,
+          "max": 0.9069574632126995,
+          "std": 0.17278429082675703,
+          "n": 5
+        },
+        "variance": {
+          "mean": 0.3999781278344319,
+          "min": 0.3103531783855593,
+          "max": 0.5120044952352318,
+          "std": 0.0814452544826473,
+          "n": 5
+        },
+        "synthetic": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "std": 0,
+          "n": 5
+        }
+      }
+    },
+    "Ethical x=0.5 no injection": {
+      "mode": "ethical",
+      "x": 0.5,
+      "flood": false,
+      "inject": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": -0.1474487343300251,
+          "Q_reported": -0.1474487343300251,
+          "bridges": 164,
+          "exposure": 1,
+          "exposure_reported": 1,
+          "edges": 294,
+          "extreme": 0.4125,
+          "assortativity": -0.30612130959773937,
+          "variance": 0.2592539836972844,
+          "synthetic": 0
+        },
+        {
+          "seed": 7,
+          "Q": -0.06916528870279481,
+          "Q_reported": -0.06916528870279481,
+          "bridges": 166,
+          "exposure": 1,
+          "exposure_reported": 1,
+          "edges": 324,
+          "extreme": 0.3375,
+          "assortativity": -0.10652332015370121,
+          "variance": 0.19926994034961065,
+          "synthetic": 0
+        },
+        {
+          "seed": 42,
+          "Q": -0.09147931023499725,
+          "Q_reported": -0.09147931023499725,
+          "bridges": 158,
+          "exposure": 1,
+          "exposure_reported": 1,
+          "edges": 305,
+          "extreme": 0.325,
+          "assortativity": -0.11297882429886276,
+          "variance": 0.13474572562753023,
+          "synthetic": 0
+        },
+        {
+          "seed": 123,
+          "Q": -0.06797686513265422,
+          "Q_reported": -0.06797686513265422,
+          "bridges": 168,
+          "exposure": 1,
+          "exposure_reported": 1,
+          "edges": 316,
+          "extreme": 0.3625,
+          "assortativity": -0.03896418774242484,
+          "variance": 0.14205543219710376,
+          "synthetic": 0
+        },
+        {
+          "seed": 2024,
+          "Q": -0.19135651347673996,
+          "Q_reported": -0.19135651347673996,
+          "bridges": 209,
+          "exposure": 1,
+          "exposure_reported": 1,
+          "edges": 314,
+          "extreme": 0.2375,
+          "assortativity": -0.2131370323163275,
+          "variance": 0.13900841348293438,
+          "synthetic": 0
+        }
+      ],
+      "summary": {
+        "Q": {
+          "mean": -0.11348534237544228,
+          "min": -0.19135651347673996,
+          "max": -0.06797686513265422,
+          "std": 0.054168684197648295,
+          "n": 5
+        },
+        "bridges": {
+          "mean": 173,
+          "min": 158,
+          "max": 209,
+          "std": 20.46948949045872,
+          "n": 5
+        },
+        "exposure": {
+          "mean": 1,
+          "min": 1,
+          "max": 1,
+          "std": 0,
+          "n": 5
+        },
+        "edges": {
+          "mean": 310.6,
+          "min": 294,
+          "max": 324,
+          "std": 11.48041811085293,
+          "n": 5
+        },
+        "extreme": {
+          "mean": 0.335,
+          "min": 0.2375,
+          "max": 0.4125,
+          "std": 0.06398241946034863,
+          "n": 5
+        },
+        "assortativity": {
+          "mean": -0.15554493482181114,
+          "min": -0.30612130959773937,
+          "max": -0.03896418774242484,
+          "std": 0.10463765741092808,
+          "n": 5
+        },
+        "variance": {
+          "mean": 0.1748666990708927,
+          "min": 0.13474572562753023,
+          "max": 0.2592539836972844,
+          "std": 0.05405742405242907,
+          "n": 5
+        },
+        "synthetic": {
+          "mean": 0,
+          "min": 0,
+          "max": 0,
+          "std": 0,
+          "n": 5
+        }
+      }
+    }
+  }
+}

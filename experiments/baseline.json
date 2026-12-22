@@ -1,0 +1,373 @@
+{
+  "note": "Regression baseline under the unified seed rule: network/pool seed; dynamics seed+1 standard, seed+2 ethical, seed+3 random. Flood at t=150; 450 ticks; injection on for ethical.",
+  "tauExt": 0.5,
+  "ticks": 450,
+  "floodAt": 150,
+  "seeds": [
+    1,
+    7,
+    42,
+    123,
+    2024
+  ],
+  "scenarios": {
+    "standard": {
+      "mode": "standard",
+      "x": 0.25,
+      "flood": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.45332827237241535,
+          "bridges": 19,
+          "exposure": 0.06493506493506493,
+          "edges": 396,
+          "extreme": 1
+        },
+        {
+          "seed": 7,
+          "Q": 0.4617569012317578,
+          "bridges": 14,
+          "exposure": 0.0375,
+          "edges": 394,
+          "extreme": 1
+        },
+        {
+          "seed": 42,
+          "Q": 0.4991774817014205,
+          "bridges": 0,
+          "exposure": 0.012658227848101266,
+          "edges": 375,
+          "extreme": 1
+        },
+        {
+          "seed": 123,
+          "Q": 0.46418666819921955,
+          "bridges": 12,
+          "exposure": 0.03896103896103896,
+          "edges": 395,
+          "extreme": 1
+        },
+        {
+          "seed": 2024,
+          "Q": 0.48941061747355497,
+          "bridges": 4,
+          "exposure": 0.012987012987012988,
+          "edges": 420,
+          "extreme": 1
+        }
+      ]
+    },
+    "ethical_x025": {
+      "mode": "ethical",
+      "x": 0.25,
+      "flood": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.013973084691459636,
+          "bridges": 178,
+          "exposure": 0.8125,
+          "edges": 399,
+          "extreme": 0.625
+        },
+        {
+          "seed": 7,
+          "Q": 0.15268376984513815,
+          "bridges": 135,
+          "exposure": 0.8875,
+          "edges": 394,
+          "extreme": 0.525
+        },
+        {
+          "seed": 42,
+          "Q": 0.05502496971973497,
+          "bridges": 145,
+          "exposure": 0.5822784810126582,
+          "edges": 344,
+          "extreme": 0.975
+        },
+        {
+          "seed": 123,
+          "Q": 0.1238895913410028,
+          "bridges": 140,
+          "exposure": 0.7341772151898734,
+          "edges": 385,
+          "extreme": 0.55
+        },
+        {
+          "seed": 2024,
+          "Q": 0.09210966217993094,
+          "bridges": 142,
+          "exposure": 0.7468354430379747,
+          "edges": 374,
+          "extreme": 0.4625
+        }
+      ]
+    },
+    "random": {
+      "mode": "random",
+      "x": 0.25,
+      "flood": false,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.2197948111637764,
+          "bridges": 62,
+          "exposure": 0.5316455696202531,
+          "edges": 274,
+          "extreme": 0.1
+        },
+        {
+          "seed": 7,
+          "Q": 0.22327053962717322,
+          "bridges": 39,
+          "exposure": 0.46153846153846156,
+          "edges": 227,
+          "extreme": 0.1
+        },
+        {
+          "seed": 42,
+          "Q": 0.283433739302147,
+          "bridges": 34,
+          "exposure": 0.525,
+          "edges": 201,
+          "extreme": 0.075
+        },
+        {
+          "seed": 123,
+          "Q": 0.216773860699836,
+          "bridges": 38,
+          "exposure": 0.569620253164557,
+          "edges": 226,
+          "extreme": 0.075
+        },
+        {
+          "seed": 2024,
+          "Q": 0.23520973570487502,
+          "bridges": 45,
+          "exposure": 0.5316455696202531,
+          "edges": 233,
+          "extreme": 0.025
+        }
+      ]
+    },
+    "standard_flood": {
+      "mode": "standard",
+      "x": 0.25,
+      "flood": true,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.10613518037461889,
+          "bridges": 0,
+          "exposure": 0,
+          "edges": 20,
+          "extreme": 1
+        },
+        {
+          "seed": 7,
+          "Q": 0.4977777777777779,
+          "bridges": 0,
+          "exposure": 0,
+          "edges": 8,
+          "extreme": 1
+        },
+        {
+          "seed": 42,
+          "Q": 0.02723601416993815,
+          "bridges": 0,
+          "exposure": 0,
+          "edges": 32,
+          "extreme": 1
+        },
+        {
+          "seed": 123,
+          "Q": 0.36983215153198457,
+          "bridges": 0,
+          "exposure": 0,
+          "edges": 17,
+          "extreme": 0.925
+        },
+        {
+          "seed": 2024,
+          "Q": 0,
+          "bridges": 0,
+          "exposure": 0,
+          "edges": 14,
+          "extreme": 1
+        }
+      ]
+    },
+    "ethical_x025_flood": {
+      "mode": "ethical",
+      "x": 0.25,
+      "flood": true,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.08252134939824157,
+          "bridges": 56,
+          "exposure": 1,
+          "edges": 152,
+          "extreme": 0.95
+        },
+        {
+          "seed": 7,
+          "Q": -0.1697240204312557,
+          "bridges": 74,
+          "exposure": 1,
+          "edges": 129,
+          "extreme": 0.575
+        },
+        {
+          "seed": 42,
+          "Q": -0.2169827083924948,
+          "bridges": 98,
+          "exposure": 0.9655172413793104,
+          "edges": 152,
+          "extreme": 0.9875
+        },
+        {
+          "seed": 123,
+          "Q": -0.13605970688612354,
+          "bridges": 105,
+          "exposure": 1,
+          "edges": 188,
+          "extreme": 0.575
+        },
+        {
+          "seed": 2024,
+          "Q": -0.19157400582512468,
+          "bridges": 119,
+          "exposure": 0.972972972972973,
+          "edges": 209,
+          "extreme": 0.6125
+        }
+      ]
+    },
+    "ethical_x05_flood": {
+      "mode": "ethical",
+      "x": 0.5,
+      "flood": true,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": -0.2469047595205287,
+          "bridges": 219,
+          "exposure": 1,
+          "edges": 331,
+          "extreme": 0.3375
+        },
+        {
+          "seed": 7,
+          "Q": -0.03889818040242615,
+          "bridges": 159,
+          "exposure": 1,
+          "edges": 327,
+          "extreme": 0.25
+        },
+        {
+          "seed": 42,
+          "Q": -0.06917391094445283,
+          "bridges": 195,
+          "exposure": 1,
+          "edges": 357,
+          "extreme": 0.1625
+        },
+        {
+          "seed": 123,
+          "Q": 0.054147808830707106,
+          "bridges": 136,
+          "exposure": 1,
+          "edges": 316,
+          "extreme": 0.2125
+        },
+        {
+          "seed": 2024,
+          "Q": -0.2110927412024067,
+          "bridges": 219,
+          "exposure": 1,
+          "edges": 332,
+          "extreme": 0.15
+        }
+      ]
+    },
+    "random_flood": {
+      "mode": "random",
+      "x": 0.25,
+      "flood": true,
+      "runs": [
+        {
+          "seed": 1,
+          "Q": 0.24544878397629244,
+          "bridges": 15,
+          "exposure": 0.5357142857142857,
+          "edges": 104,
+          "extreme": 0.0625
+        },
+        {
+          "seed": 7,
+          "Q": 0.2295888719118017,
+          "bridges": 14,
+          "exposure": 0.4883720930232558,
+          "edges": 90,
+          "extreme": 0.075
+        },
+        {
+          "seed": 42,
+          "Q": 0.18980253793181692,
+          "bridges": 13,
+          "exposure": 0.34146341463414637,
+          "edges": 66,
+          "extreme": 0.1
+        },
+        {
+          "seed": 123,
+          "Q": 0.1028602738484391,
+          "bridges": 15,
+          "exposure": 0.5686274509803921,
+          "edges": 74,
+          "extreme": 0.1
+        },
+        {
+          "seed": 2024,
+          "Q": 0.21264388122432748,
+          "bridges": 11,
+          "exposure": 0.47619047619047616,
+          "edges": 78,
+          "extreme": 0.05
+        }
+      ]
+    }
+  },
+  "ui_reference": [
+    {
+      "name": "standard",
+      "seed": 7,
+      "Q": 0.4617569012317578,
+      "bridges": 14,
+      "exposure": 0.0375,
+      "edges": 394,
+      "extreme": 1
+    },
+    {
+      "name": "ethical_x025",
+      "seed": 7,
+      "Q": 0.15268376984513815,
+      "bridges": 135,
+      "exposure": 0.8875,
+      "edges": 394,
+      "extreme": 0.525
+    },
+    {
+      "name": "random",
+      "seed": 7,
+      "Q": 0.22327053962717322,
+      "bridges": 39,
+      "exposure": 0.46153846153846156,
+      "edges": 227,
+      "extreme": 0.1
+    }
+  ]
+}

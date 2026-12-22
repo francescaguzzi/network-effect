@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Attention, Algorithms and Echo Chambers</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 18px 20px 40px;
+    background: #fff;
+    color: #000;
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+  h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  p { margin: 0 0 8px; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+  }
+  button, input[type="number"] {
+    font: inherit;
+    color: #000;
+    background: #fff;
+    border: 1px solid #777;
+    border-radius: 0;
+    padding: 1px 6px;
+  }
+  button { cursor: pointer; }
+  input[type="number"] { width: 76px; }
+  label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  input[type="range"] { width: 150px; accent-color: #333; }
+  output { display: inline-block; min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+  #tick { margin-left: auto; font-variant-numeric: tabular-nums; }
+  #flood-status { min-height: 1.4em; margin: 6px 0 0; font-size: 13px; }
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-top: 12px;
+  }
+  @media (max-width: 760px) { .panels { grid-template-columns: 1fr; } }
+  .panel { min-width: 0; }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #ccc;
+  }
+  .panel-head h2 { margin: 0 0 4px; }
+  .graph svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    cursor: grab;
+    touch-action: none;
+  }
+  .links line { stroke: #888; }
+  .nodes circle { stroke: #fff; stroke-width: 1px; }
+  .table-section { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td {
+    padding: 5px 6px;
+    text-align: right;
+    vertical-align: top;
+    border-bottom: 1px solid #ddd;
+  }
+  thead th { font-weight: 600; border-bottom: 1px solid #777; }
+  th:first-child, td:first-child { text-align: left; }
+  tbody th { font-weight: 400; }
+  tbody th .expl { display: block; font-size: 12px; font-weight: 400; }
+  td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note { margin-top: 6px; font-size: 12px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .swatches { display: inline-flex; border: 1px solid #999; }
+  .swatches span { display: block; width: 22px; height: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Attention, Algorithms and Echo Chambers</h1>
+  <p>Two identical networks by seed and content: the standard ranker on the left, the ethical ranker on the right; the “Random” column is the unoptimised control.</p>
+  <p>The parameter x sets how much the ranking rewards content from the other side of the opinion divide. At x = 0 the feed is ranked by engagement and relevance alone; as x grows, 
+    authors from the opposite cluster get a bonus, and at x = 1 only that bonus counts.</p>
+</header>
+
+<section class="controls">
+  <button id="play" type="button">Pause</button>
+  <button id="reset" type="button">Reset</button>
+  <label for="x">Parameter x <output id="x-val">0.25</output></label>
+  <input id="x" type="range" min="0" max="1" step="0.05" value="0.25">
+  <button id="flood" type="button">Inject LLM content</button>
+  <label for="seed">Seed</label>
+  <input id="seed" type="number" min="0" step="1" value="7">
+  <span id="tick">t = 0</span>
+</section>
+<p id="flood-status"></p>
+
+<main class="panels">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Standard ranker</h2>
+      <button id="fit-std" type="button">Fit</button>
+    </div>
+    <div class="graph" id="graph-std"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Ethical ranker</h2>
+      <button id="fit-eth" type="button">Fit</button>
+    </div>
+    <div class="graph" id="graph-eth"></div>
+  </section>
+</main>
+
+<div class="legend">
+  <span>Interest profile:</span>
+  <span class="swatches" id="legend-swatches"></span>
+  <span>−1 (blue) … +1 (red)</span>
+  <span>·</span>
+  <span>Link thickness = strength</span>
+</div>
+
+<section class="table-section">
+  <h2>Metrics</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">Standard</th>
+        <th scope="col">Ethical</th>
+        <th scope="col">Random</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Modularity (Q)
+          <span class="expl">How strongly the network splits into two blocks; higher = more division.</span>
+        </th>
+        <td id="std-q">0.000</td><td id="eth-q">0.000</td><td id="rnd-q">0.000</td>
+      </tr>
+      <tr>
+        <th scope="row">Bridges between groups
+          <span class="expl">Cross-group ties with weight at least 0.12.</span>
+        </th>
+        <td id="std-bridges">0</td><td id="eth-bridges">0</td><td id="rnd-bridges">0</td>
+      </tr>
+      <tr>
+        <th scope="row">Cross-group exposure
+          <span class="expl">Share of items consumed in the last tick written by the other group.</span>
+        </th>
+        <td id="std-exposure">0.0%</td><td id="eth-exposure">0.0%</td><td id="rnd-exposure">0.0%</td>
+      </tr>
+      <tr>
+        <th scope="row">Edges
+          <span class="expl">Number of ties in the network.</span>
+        </th>
+        <td id="std-edges">0</td><td id="eth-edges">0</td><td id="rnd-edges">0</td>
+      </tr>
+      <tr>
+        <th scope="row">Extreme profiles
+          <span class="expl">Share of users with |profile| &gt; <span id="tau-ext">0.50</span>.</span>
+        </th>
+        <td id="std-extreme">0.0%</td><td id="eth-extreme">0.0%</td><td id="rnd-extreme">0.0%</td>
+      </tr>
+      <tr>
+        <th scope="row">Profile assortativity
+          <span class="expl">Weighted correlation between connected profiles; high = ties between similar users.</span>
+        </th>
+        <td id="std-assort">0.000</td><td id="eth-assort">0.000</td><td id="rnd-assort">0.000</td>
+      </tr>
+      <tr>
+        <th scope="row">Profile variance
+          <span class="expl">Spread of profiles; high = users farther from the centre.</span>
+        </th>
+        <td id="std-var">0.000</td><td id="eth-var">0.000</td><td id="rnd-var">0.000</td>
+      </tr>
+      <tr>
+        <th scope="row">Synthetic items consumed
+          <span class="expl">Authorless flood items consumed so far.</span>
+        </th>
+        <td id="std-synth">0</td><td id="eth-synth">0</td><td id="rnd-synth">0</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Q and exposure are shown as “n/d” when the network has fewer than <span id="min-edges">30</span> edges.</p>
+</section>
+
+<script type="module">
+import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
+import {
+  PARAMS, TAU_EXT, MIN_EDGES, createWorld, Engine, dynamicsRng, sampleMetrics,
+} from './sim.js';
+
+const TICK_MS = 140;
+const GRAPH_W = 620;
+const GRAPH_H = 480;
+const GRAPH_PAD = 22;
+
+// Map an interest profile in [-1, 1] to blue-white-red
+const profileColor = (p) => d3.interpolateRdBu(0.5 - 0.5 * p);
+// Extract a node id from a link endpoint
+const keyOf = (end) => (typeof end === 'object' ? end.id : end);
+// Build a stable key for one link
+const edgeKey = (l) => `${keyOf(l.source)}-${keyOf(l.target)}`;
+
+// Create one zoomable D3 graph with auto-fit
+function createGraph(container, fitButton) {
+  const width = GRAPH_W;
+  const height = GRAPH_H;
+  const svg = d3.select(container).append('svg')
+    .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet');
+  const root = svg.append('g');
+  const linkG = root.append('g').attr('class', 'links');
+  const nodeG = root.append('g').attr('class', 'nodes');
+  const simulation = d3.forceSimulation()
+    .alphaDecay(0.04)
+    .force('link', d3.forceLink().id((d) => d.id)
+      .distance((l) => 30 + 180 * (1 - l.weight))
+      .strength((l) => 0.02 + 0.7 * l.weight * l.weight))
+    .force('charge', d3.forceManyBody().strength(-45))
+    .force('profile', d3.forceX((d) => width / 2 + 0.4 * width * d.profile).strength(0.16))
+    .force('center', d3.forceY(height / 2).strength(0.04))
+    .force('collide', d3.forceCollide(6));
+
+  let nodeObjs = new Map();
+  let linkCount = -1;
+  let linkSel = null;
+  let nodeSel = null;
+  let fitEnabled = true;
+
+  const zoom = d3.zoom()
+    .scaleExtent([0.25, 8])
+    // Apply zoom/pan and stop auto-fitting after a manual gesture
+    .on('zoom', (event) => {
+      root.attr('transform', event.transform);
+      if (event.sourceEvent) fitEnabled = false;
+    });
+  svg.call(zoom).on('dblclick.zoom', null);
+  svg.on('dblclick', (event) => {
+    event.preventDefault();
+    fitEnabled = true;
+    fit();
+  });
+  fitButton.addEventListener('click', () => {
+    fitEnabled = true;
+    fit();
+  });
+
+  // Fit all nodes into the viewBox with padding
+  function fit() {
+    const points = [...nodeObjs.values()];
+    if (!points.length) return;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const p of points) {
+      const px = p.x ?? width / 2;
+      const py = p.y ?? height / 2;
+      minX = Math.min(minX, px);
+      maxX = Math.max(maxX, px);
+      minY = Math.min(minY, py);
+      maxY = Math.max(maxY, py);
+    }
+    const spanX = Math.max(maxX - minX, 1);
+    const spanY = Math.max(maxY - minY, 1);
+    const k = Math.min((width - 2 * GRAPH_PAD) / spanX, (height - 2 * GRAPH_PAD) / spanY, 2.5);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const t = d3.zoomIdentity
+      .translate(width / 2 - k * cx, height / 2 - k * cy)
+      .scale(k);
+    svg.call(zoom.transform, t);
+  }
+
+  simulation.on('tick', () => {
+    const nodes = simulation.nodes();
+    for (const d of nodes) {
+      d.x = Math.max(12, Math.min(width - 12, d.x));
+      d.y = Math.max(12, Math.min(height - 12, d.y));
+    }
+    if (linkSel) {
+      linkSel
+        .attr('x1', (l) => l.source.x).attr('y1', (l) => l.source.y)
+        .attr('x2', (l) => l.target.x).attr('y2', (l) => l.target.y);
+    }
+    if (nodeSel) nodeSel.attr('cx', (d) => d.x).attr('cy', (d) => d.y);
+    if (fitEnabled) fit();
+  });
+
+  // Clear the graph and reset zoom/auto-fit
+  function reset() {
+    nodeObjs = new Map();
+    linkCount = -1;
+    linkSel = null;
+    nodeSel = null;
+    fitEnabled = true;
+    linkG.selectAll('*').remove();
+    nodeG.selectAll('*').remove();
+    simulation.nodes([]).alpha(0).stop();
+    simulation.force('link').links([]);
+    svg.call(zoom.transform, d3.zoomIdentity);
+  }
+
+  // Sync the graph elements with the current network state
+  function update(network) {
+    for (const n of network.nodes) {
+      let o = nodeObjs.get(n.id);
+      if (!o) {
+        const angle = (n.id / network.nodes.length) * 2 * Math.PI;
+        const radius = Math.min(width, height) * 0.35;
+        o = {
+          id: n.id,
+          x: width / 2 + radius * Math.cos(angle),
+          y: height / 2 + radius * Math.sin(angle),
+        };
+        nodeObjs.set(n.id, o);
+      }
+      o.profile = n.profile;
+    }
+    const nodes = network.nodes.map((n) => nodeObjs.get(n.id));
+    const links = network.edges.map((e) => ({
+      source: e.source, target: e.target, weight: e.weight,
+    }));
+    if (links.length !== linkCount) simulation.alpha(0.3).restart();
+    linkCount = links.length;
+    simulation.nodes(nodes);
+    simulation.force('link').links(links);
+
+    linkSel = linkG.selectAll('line').data(links, edgeKey).join('line')
+      .attr('x1', (l) => l.source.x).attr('y1', (l) => l.source.y)
+      .attr('x2', (l) => l.target.x).attr('y2', (l) => l.target.y)
+      .attr('stroke-width', (l) => 0.5 + 2.5 * l.weight)
+      .attr('stroke-opacity', (l) => 0.15 + 0.65 * l.weight);
+    nodeSel = nodeG.selectAll('circle').data(nodes, (d) => d.id).join('circle')
+      .attr('r', 5.5)
+      .attr('cx', (d) => d.x).attr('cy', (d) => d.y)
+      .attr('fill', (d) => profileColor(d.profile));
+    if (fitEnabled) fit();
+  }
+
+  return { reset, update };
+}
+
+const el = (id) => document.getElementById(id);
+const views = {
+  std: createGraph(el('graph-std'), el('fit-std')),
+  eth: createGraph(el('graph-eth'), el('fit-eth')),
+};
+const url = new URLSearchParams(location.search);
+const bonus = url.get('bonus') === 'graded' ? 'graded' : 'binary';
+const injectOn = !['0', 'false', 'off'].includes((url.get('inject') ?? '').toLowerCase());
+el('tau-ext').textContent = TAU_EXT.toFixed(2);
+el('min-edges').textContent = String(MIN_EDGES);
+
+let seed = 7;
+let engines = null;
+let floodBatch = null;
+let floodCount = 0;
+let running = true;
+let acc = 0;
+let last = performance.now();
+
+// Format a number with fixed digits, avoiding negative zero
+const nf = (v, digits = 3) => {
+  const x = Math.abs(v) < 0.0005 ? 0 : v;
+  return Number.isFinite(x) ? x.toFixed(digits) : 'n/d';
+};
+// Format a share as a percentage
+const pct = (v) => `${(100 * v).toFixed(1)}%`;
+
+// Write one engine's metrics into the table row
+function setMetrics(prefix, m) {
+  const hidden = m.edges < MIN_EDGES;
+  el(`${prefix}-q`).textContent = hidden ? 'n/d' : nf(m.modularity);
+  el(`${prefix}-bridges`).textContent = String(m.bridges);
+  el(`${prefix}-exposure`).textContent = hidden ? 'n/d' : pct(m.exposure);
+  el(`${prefix}-edges`).textContent = String(m.edges);
+  el(`${prefix}-extreme`).textContent = pct(m.extreme);
+  el(`${prefix}-assort`).textContent = nf(m.assortativity);
+  el(`${prefix}-var`).textContent = nf(m.variance);
+  el(`${prefix}-synth`).textContent = String(m.synthetic);
+}
+
+// Advance all three engines and refresh views, metrics and tick counter
+function step() {
+  engines.std.tick();
+  engines.eth.tick();
+  engines.rnd.tick();
+  views.std.update(engines.std.network);
+  views.eth.update(engines.eth.network);
+  setMetrics('std', sampleMetrics(engines.std));
+  setMetrics('eth', sampleMetrics(engines.eth));
+  setMetrics('rnd', sampleMetrics(engines.rnd));
+  el('tick').textContent = `t = ${engines.std.tickCount}`;
+}
+
+// Rebuild the world and all three engines for a seed
+function reset(s) {
+  seed = s;
+  el('seed').value = String(seed);
+  const world = createWorld(seed);
+  engines = {
+    std: new Engine({
+      network: world.network.clone(), pool: [...world.pool], mode: 'standard',
+      rng: dynamicsRng(seed, 'standard'),
+    }),
+    eth: new Engine({
+      network: world.network.clone(), pool: [...world.pool], mode: 'ethical',
+      x: parseFloat(el('x').value), rng: dynamicsRng(seed, 'ethical'), bonus, inject: injectOn,
+    }),
+    rnd: new Engine({
+      network: world.network.clone(), pool: [...world.pool], mode: 'random',
+      rng: dynamicsRng(seed, 'random'),
+    }),
+  };
+  floodBatch = world.flood;
+  floodCount = 0;
+  el('flood-status').textContent = '';
+  views.std.reset();
+  views.eth.reset();
+  step();
+}
+
+el('play').addEventListener('click', () => {
+  running = !running;
+  el('play').textContent = running ? 'Pause' : 'Play';
+  acc = 0;
+  last = performance.now();
+});
+
+el('reset').addEventListener('click', () => {
+  const s = parseInt(el('seed').value, 10);
+  if (Number.isFinite(s)) reset(s);
+});
+
+el('seed').addEventListener('change', () => {
+  const s = parseInt(el('seed').value, 10);
+  if (Number.isFinite(s)) reset(s);
+});
+
+el('x').addEventListener('input', () => {
+  const x = parseFloat(el('x').value);
+  el('x-val').textContent = x.toFixed(2);
+  if (engines) engines.eth.x = x;
+});
+
+el('flood').addEventListener('click', () => {
+  for (const engine of [engines.std, engines.eth, engines.rnd]) engine.addContent(floodBatch);
+  floodCount++;
+  el('flood-status').textContent =
+    `LLM content injected: ${floodCount} ${floodCount === 1 ? 'batch' : 'batches'} (${PARAMS.floodSize} items per feed).`;
+});
+
+// Advance simulation ticks from animation frames
+function frame(now) {
+  if (running && engines) {
+    acc += now - last;
+    let guard = 0;
+    while (acc >= TICK_MS && guard < 20) {
+      acc -= TICK_MS;
+      step();
+      guard++;
+    }
+    if (acc > 1000) acc = 0;
+  }
+  last = now;
+  requestAnimationFrame(frame);
+}
+
+const startSeed = parseInt(url.get('seed') ?? '', 10);
+if (Number.isFinite(startSeed)) seed = startSeed;
+const warm = parseInt(url.get('warm') ?? '0', 10) || 0;
+const floodAt = url.has('flood') ? parseInt(url.get('flood'), 10) : null;
+
+reset(seed);
+for (let i = 0; i < warm; i++) {
+  if (floodAt === engines.std.tickCount) el('flood').click();
+  step();
+}
+if (url.get('pause') === '1') {
+  running = false;
+  el('play').textContent = 'Play';
+}
+
+d3.select('#legend-swatches').selectAll('span')
+  .data([-1, -0.5, 0, 0.5, 1])
+  .join('span')
+  .style('background', (p) => profileColor(p))
+  .attr('title', (p) => p.toFixed(1));
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
