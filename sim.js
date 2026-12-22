@@ -318,16 +318,16 @@ export class Engine {
       this.syntheticConsumed++;
       return;
     }
-    if (item.authorId === node.id) return;
     const isCross =
       this.communities.get(item.authorId) !== this.communities.get(node.id);
+    this.lastExposure.total++;
+    if (isCross) this.lastExposure.cross++;
+    if (item.authorId === node.id) return;
     if (this.network.getEdge(node.id, item.authorId)) {
       this.network.strengthen(node.id, item.authorId, PARAMS.delta);
     } else if (this.rng() < (isCross ? PARAMS.piC : PARAMS.pi)) {
       this.network.addEdge(node.id, item.authorId, PARAMS.wNew);
     }
-    this.lastExposure.total++;
-    if (isCross) this.lastExposure.cross++;
   }
 
   // Advance the simulation by one tick
@@ -359,8 +359,11 @@ export class Engine {
         e.weight < PARAMS.theta &&
         this.communities.get(e.source) !== this.communities.get(e.target)
     );
-    for (let k = 0; k < Math.min(PARAMS.injectionCount, weakBridges.length); k++) {
-      const e = weakBridges[Math.floor(this.rng() * weakBridges.length)];
+    const count = Math.min(PARAMS.injectionCount, weakBridges.length);
+    for (let k = 0; k < count; k++) {
+      const pick = k + Math.floor(this.rng() * (weakBridges.length - k));
+      [weakBridges[k], weakBridges[pick]] = [weakBridges[pick], weakBridges[k]];
+      const e = weakBridges[k];
       e.weight = Math.min(1, e.weight + PARAMS.delta);
     }
     let added = 0;

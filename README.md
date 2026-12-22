@@ -6,9 +6,9 @@ network polarization”*.
 
 Two networks start from the same seed, content pool and initial graph. The left
 panel ranks content by `engagement × similarity`; the right panel uses
-`(1−x)·engagement·similarity + x·crossClusterBonus` and periodically injects
-cross-cluster ties. A uniform-random ranker runs alongside them as a control and
-is reported in the metrics table.
+`(1−x)·engagement·similarity + x·crossClusterBonus` and periodically reinforces
+distinct weak cross-cluster ties and adds cross-cluster ties. A uniform-random
+ranker runs alongside them as a control and is reported in the metrics table.
 
 Consuming content moves the user's profile toward the content (level 1: filter
 bubble) and strengthens the tie to its author (level 2: echo chamber). Unused
@@ -49,8 +49,9 @@ The table reports, for standard, ethical and random rankers:
 
 - **Modularity Q** against the median-split profile partition.
 - **Bridges**: inter-cluster ties with weight at least `theta = 0.12`.
-- **Cross-cluster exposure**: share of consumed human-authored content coming
-  from the other side of the partition, over the last tick.
+- **Cross-cluster exposure**: share of all consumed human-authored content
+  (including self-authored items) coming from the other side of the partition,
+  over the last tick; self-authored items never count in the numerator.
 - **Edges**: current number of ties.
 - **Extreme profiles**: share of users with `|profile| > TAU_EXT`, where
   `TAU_EXT = 0.5`.
@@ -86,8 +87,6 @@ injection on the command line.
   least 30 edges and record the valid-run count (`Q_n`, `exposure_n`).
 - Sweep protocol: x from 0 to 1 in steps of 0.05, 10 seeds, with and without
   flood, 450 ticks.
-- `experiments/old_protocol/` keeps the pre-unification copies of
-  `baseline.json`, `results.json` and `xsweep_summary.csv`.
 - `experiments/baseline.json` is the regression baseline under the unified
   seed rule. The current model reproduces all 190 stored values exactly.
 
