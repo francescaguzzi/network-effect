@@ -16,14 +16,13 @@ ties decay and are pruned.
 
 ## Run
 
+### Local
 ```bash
 cd network-effect
 python3 -m http.server 8000
 ```
-
-A static server is required for ES modules. D3.js is loaded from a CDN, so an
-internet connection is required. The graphs support mouse-wheel zoom, drag pan,
-double-click reset and the `Fit` button to refit.
+### Browser
+The simulation is available online at https://francescaguzzi.github.io/network-effect/
 
 ## Controls
 
